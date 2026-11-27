@@ -1,0 +1,7 @@
+Define LibPub exacte(x)=
+Func
+ © Return the best simple exact expression as text.
+ Local r
+ r:=allmatches(x)
+ Return r[1]
+EndFunc

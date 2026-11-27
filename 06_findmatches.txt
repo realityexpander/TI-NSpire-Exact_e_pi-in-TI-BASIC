@@ -1,0 +1,108 @@
+Define LibPriv findmatches(x)=
+Func
+ © Prefer exact fractions; deduplicate equivalent candidate forms.
+ Local names,scores,ak,bk,ck,jk,j,v,h,r,passno,a,b,c
+ Local v2,s,sc,dup,k,i,tmp,nt,ns
+ Local out
+ If x=0 Then
+  Return {"0"}
+ EndIf
+ If abs(x)>1000000 Then
+  Return {"NO MATCH"}
+ EndIf
+ © A simple rational match takes precedence over radical or Euler forms.
+ h:=contfrac(abs(x),10000)
+ If h[2]>0 Then
+  If h[1]>0 and h[1]<=200 Then
+   a:=h[1]
+   If x<0 Then
+    a:=-a
+   EndIf
+   If abs(a/h[2]-x)<=3*10^(-12)*max(abs(x),10^(-12)) Then
+    Return {formatresult(a,1,h[2],0)}
+   EndIf
+  EndIf
+ EndIf
+ names:={}
+ scores:={}
+ ak:={}
+ bk:={}
+ ck:={}
+ jk:={}
+ For j,-8,8
+  v:=x/exp(j/2)
+  For passno,1,2
+   a:=0
+   b:=1
+   c:=1
+   If passno=1 Then
+    h:=contfrac(abs(v),10000)
+    If h[2]>0 Then
+     If h[1]>0 and h[1]<=200 Then
+      a:=h[1]
+      c:=h[2]
+      If v<0 Then
+       a:=-a
+      EndIf
+     EndIf
+    EndIf
+   Else
+    r:=radicalform(v)
+    a:=r[1]
+    b:=r[2]
+    c:=r[3]
+   EndIf
+   If a≠0 Then
+    v2:=a*sqrt(b)/c*exp(j/2)
+    If abs(v2-x)<=3*10^(-12)*max(abs(x),10^(-12)) Then
+     © Compare integer parameters, not differently formatted strings.
+     dup:=0
+     For k,1,dim(ak)
+      If a=ak[k] and b=bk[k] and c=ck[k] and j=jk[k] Then
+       dup:=1
+      EndIf
+     EndFor
+     If dup=0 Then
+      s:=formatresult(a,b,c,j)
+      sc:=ln(1+abs(a))+ln(1+c)
+      If b>1 Then
+       sc:=sc+0.8+0.6*ln(1+b)
+      EndIf
+      If j≠0 Then
+       sc:=sc+0.9+0.25*abs(j)
+      EndIf
+      names:=augment(names,{s})
+      scores:=augment(scores,{sc})
+      ak:=augment(ak,{a})
+      bk:=augment(bk,{b})
+      ck:=augment(ck,{c})
+      jk:=augment(jk,{j})
+     EndIf
+    EndIf
+   EndIf
+  EndFor
+ EndFor
+ If dim(names)=0 Then
+  Return {"NO MATCH"}
+ EndIf
+ For i,1,dim(names)
+  For k,i+1,dim(names)
+   If scores[k]<scores[i] Then
+    ns:=scores[i]
+    scores[i]:=scores[k]
+    scores[k]:=ns
+    nt:=names[i]
+    names[i]:=names[k]
+    names[k]:=nt
+   EndIf
+  EndFor
+ EndFor
+ If dim(names)>1 Then
+  If abs(scores[2]-scores[1])<0.20 Then
+   out:={"AMBIGUOUS"}
+   out:=augment(out,names)
+   Return out
+  EndIf
+ EndIf
+ Return names
+EndFunc

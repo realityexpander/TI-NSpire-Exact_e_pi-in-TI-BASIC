@@ -1,0 +1,17 @@
+Define LibPriv squarefactor(n)=
+Func
+ © Extract square factors from a positive integer.
+ Local r,f,i,s
+ r:=round(n,0)
+ f:=1
+ i:=2
+ While i*i<=r
+  s:=i*i
+  While mod(r,s)=0
+   r:=r/s
+   f:=f*i
+  EndWhile
+  i:=i+1
+ EndWhile
+ Return {f,r}
+EndFunc

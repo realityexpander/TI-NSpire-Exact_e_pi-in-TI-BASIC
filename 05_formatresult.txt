@@ -1,0 +1,60 @@
+Define LibPriv formatresult(a,b,c,j)=
+Func
+ © Format a reduced expression without trailing decimal points.
+ Local top,bot,ep,sa,sb,sc
+ If a=0 Then
+  Return "0"
+ EndIf
+ sa:=string(abs(a))
+ sb:=string(b)
+ sc:=string(c)
+ If right(sa,1)="." Then
+  sa:=left(sa,dim(sa)-1)
+ EndIf
+ If right(sb,1)="." Then
+  sb:=left(sb,dim(sb)-1)
+ EndIf
+ If right(sc,1)="." Then
+  sc:=left(sc,dim(sc)-1)
+ EndIf
+ If b=1 Then
+  top:=sa
+ Else
+  If abs(a)=1 Then
+   top:="sqrt(" & sb & ")"
+  Else
+   top:=sa & "*sqrt(" & sb & ")"
+  EndIf
+ EndIf
+ If j>0 Then
+  ep:=eulerstring(j)
+  If top="1" Then
+   top:=ep
+  Else
+   top:=top & "*" & ep
+  EndIf
+ EndIf
+ bot:=""
+ If c>1 Then
+  bot:=sc
+ EndIf
+ If j<0 Then
+  ep:=eulerstring(-j)
+  If bot="" Then
+   bot:=ep
+  Else
+   bot:=bot & "*" & ep
+  EndIf
+ EndIf
+ If dim(bot)>0 Then
+  If c>1 and j<0 Then
+   top:=top & "/(" & bot & ")"
+  Else
+   top:=top & "/" & bot
+  EndIf
+ EndIf
+ If a<0 Then
+  top:="-" & top
+ EndIf
+ Return top
+EndFunc

@@ -1,0 +1,33 @@
+Define LibPriv radicalform(v)=
+Func
+ © Reconstruct a reduced a*sqrt(b)/c expression.
+ Local h,u,w,a,b,c,g
+ If abs(v)<0.0001 or abs(v)>20000 Then
+  Return {0,0,0}
+ EndIf
+ h:=contfrac(v*v,100000000)
+ If h[2]=0 Then
+  Return {0,0,0}
+ EndIf
+ If h[1]<=0 or h[1]>400000000 Then
+  Return {0,0,0}
+ EndIf
+ u:=squarefactor(h[1])
+ w:=squarefactor(h[2])
+ a:=u[1]
+ b:=u[2]*w[2]
+ c:=w[1]*w[2]
+ g:=gcd(a,c)
+ a:=a/g
+ c:=c/g
+ If a>200 or b>10000 or c>10000 Then
+  Return {0,0,0}
+ EndIf
+ If v<0 Then
+  a:=-a
+ EndIf
+ If abs(a*sqrt(b)/c-v)>3*10^(-12)*max(abs(v),10^(-12)) Then
+  Return {0,0,0}
+ EndIf
+ Return {a,b,c}
+EndFunc

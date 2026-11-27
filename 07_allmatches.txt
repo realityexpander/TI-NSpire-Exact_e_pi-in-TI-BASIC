@@ -1,0 +1,5 @@
+Define LibPriv allmatches(x)=
+Func
+ © Return the ranked candidates to exacte.
+ Return findmatches(x)
+EndFunc

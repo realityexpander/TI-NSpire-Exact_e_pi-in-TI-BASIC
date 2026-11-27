@@ -1,0 +1,24 @@
+Define LibPriv eulerstring(j)=
+Func
+© Format a positive half-integer power of native Euler e.
+ Local e0,t
+ e0:=""
+ If j=1 Then
+  Return "sqrt(" & e0 & ")"
+ EndIf
+ If j=2 Then
+  Return e0
+ EndIf
+ If mod(j,2)=0 Then
+  t:=string(j/2)
+  If right(t,1)="." Then
+   t:=left(t,dim(t)-1)
+  EndIf
+  Return e0 & "^" & t
+ EndIf
+ t:=string(j)
+ If right(t,1)="." Then
+  t:=left(t,dim(t)-1)
+ EndIf
+ Return e0 & "^(" & t & "/2)"
+EndFunc
