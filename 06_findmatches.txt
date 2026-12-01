@@ -2,7 +2,7 @@ Define LibPriv findmatches(x)=
 Func
  © Prefer exact fractions; deduplicate equivalent candidate forms.
  Local names,scores,ak,bk,ck,jk,j,v,h,r,passno,a,b,c
- Local v2,s,sc,dup,k,i,tmp,nt,ns
+ Local v2,s,sc,dup,k,i,tmp,nt,ns,errlim
  Local out
  If x=0 Then
   Return {"0"}
@@ -20,6 +20,19 @@ Func
    EndIf
    If abs(a/h[2]-x)<=3*10^(-12)*max(abs(x),10^(-12)) Then
     Return {formatresult(a,1,h[2],0)}
+   EndIf
+  EndIf
+ EndIf
+ © Test rational multiples of native pi with continued fractions.
+ h:=contfrac(abs(x/π),10000)
+ If h[2]>0 Then
+  If h[1]>0 and h[1]<=200 Then
+   If abs(abs(x)-h[1]*π/h[2])<=3*10^(-12)*max(abs(x),10^(-12)) Then
+    a:=h[1]
+    If x<0 Then
+     a:=-a
+    EndIf
+    Return {piformat(a,h[2])}
    EndIf
   EndIf
  EndIf
@@ -83,6 +96,22 @@ Func
   EndFor
  EndFor
  If dim(names)=0 Then
+  © Fallback for 9-decimal input: inspect only small denominators.
+  © Limit the loose tolerance to q<=120 to avoid false matches.
+  errlim:=5*10^(-10)
+  For c,1,120
+   a:=round(abs(x)*c/π,0)
+   If a>0 and a<=200 Then
+    If gcd(a,c)=1 Then
+     If abs(abs(x)-a*π/c)<=errlim Then
+      If x<0 Then
+       a:=-a
+      EndIf
+      Return {piformat(a,c)}
+     EndIf
+    EndIf
+   EndIf
+  EndFor
   Return {"NO MATCH"}
  EndIf
  For i,1,dim(names)
