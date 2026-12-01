@@ -1,6 +1,6 @@
 # exacte — Exact Value Finder for TI-Nspire CX II NON-CAS
 
-A native TI-BASIC function that reconstructs simple exact mathematical expressions from decimal approximations on the TI-Nspire CX II NON-CAS graphing calculator.
+A native TI-BASIC function that reconstructs simple exact mathematical expressions from decimal approximations on the TI-Nspire CX II NON-CAS and CAS graphing calculators.
 
 Designed for Precalculus, Calculus I, trigonometry, and engineering students who want to check hand-calculated exact answers without a CAS calculator.
 
