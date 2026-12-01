@@ -1,4 +1,4 @@
-# exacte — Exact Value Finder for TI-Nspire CX II NON-CAS
+# exacte — Exact pi and e Value Finder for TI-Nspire CX II NON-CAS
 
 A native TI-BASIC function that reconstructs simple exact mathematical expressions from decimal approximations on the TI-Nspire CX II NON-CAS and CAS graphing calculators.
 
